@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspect Practice · Day 01 · Clutch &amp; Commit</title>
+<meta name="description" content="Day 1 practice page: open Inspect, change this page, see what happens. Zero nunchi coding, Tenglish lo.">
+<meta property="og:title" content="Inspect Practice · Day 01 · Clutch & Commit">
+<meta property="og:description" content="Right click → Inspect. 4 missions. Refresh chesthe anni normal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --asphalt: #0D0F0C; --carbon: #171A16; --graphite: #2A2F28; --fog: #9AA193;
+    --chalk: #EDEFE6; --lime: #C6FF3D; --redline: #FF6A2B;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--asphalt); color: var(--chalk); font-family: var(--sans); }
+  body { line-height: 1.5; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+  .tag { background: var(--redline); color: var(--asphalt); font: 800 15px/1 var(--mono); padding: 9px 12px; border-radius: 8px; letter-spacing: .02em; }
+  .handle { font: 400 15px var(--mono); color: var(--fog); text-decoration: none; }
+  .handle:hover { color: var(--lime); }
+  .intro h2 { font: 800 clamp(30px, 5vw, 48px)/1.05 var(--mono); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .intro h2 span { color: var(--lime); }
+  .intro p { color: var(--fog); margin: 0 0 22px; font-size: 18px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 860px) { .grid { grid-template-columns: 1.15fr .85fr; align-items: start; } }
+
+  /* the page they edit */
+  .shop { background: #FFF8EC; color: #2B1A0E; border-radius: 18px; overflow: hidden; border: 3px solid var(--graphite); }
+  .shop .bar { background: #EFE6D6; display: flex; align-items: center; gap: 7px; padding: 10px 14px; font: 400 13px var(--mono); color: #6B5A48; }
+  .shop .bar i { width: 11px; height: 11px; border-radius: 50%; background: #CDBFA9; display: inline-block; }
+  .shop .bar span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shop main { padding: 24px 22px 26px; }
+  .shop h1 { font: 700 clamp(28px, 5vw, 40px)/1.1 Georgia, 'Times New Roman', serif; margin: 0 0 6px; color: #7A2E0E; }
+  .shop .tagline { margin: 0 0 18px; color: #6B5A48; font-size: 16px; }
+  .shop h3 { font: 700 18px var(--sans); margin: 0 0 8px; color: #2B1A0E; }
+  .shop ul { list-style: none; padding: 0; margin: 0 0 20px; }
+  .shop li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #D9CBB3; font-size: 17px; }
+  .shop li .price { font: 700 17px var(--mono); color: #7A2E0E; white-space: nowrap; }
+  .shop .order { display: inline-block; background: #7A2E0E; color: #FFF8EC; border: 0; border-radius: 10px; padding: 12px 18px; font: 700 16px var(--sans); cursor: pointer; }
+
+  /* missions */
+  .panel { background: var(--carbon); border: 2px solid var(--graphite); border-radius: 18px; padding: 20px; }
+  .panel h3 { font: 700 15px var(--mono); color: var(--lime); margin: 0 0 14px; letter-spacing: .04em; text-transform: uppercase; }
+  .how { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; color: var(--chalk); }
+  .how li { display: flex; gap: 10px; align-items: baseline; }
+  .key { font: 700 13px var(--mono); background: var(--graphite); color: var(--chalk); padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+  .missions { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+  .missions li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; padding: 12px; border-radius: 12px; background: var(--asphalt); border: 2px solid var(--graphite); transition: border-color .3s, background .3s; }
+  .missions .tick { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--fog); display: grid; place-items: center; font: 800 14px var(--mono); color: var(--asphalt); margin-top: 1px; }
+  .missions b { display: block; font-weight: 700; font-size: 16px; }
+  .missions small { color: var(--fog); font-size: 14px; }
+  .missions code { font-family: var(--mono); color: var(--lime); font-size: 13px; }
+  .missions li.done { border-color: var(--lime); background: #1C2412; }
+  .missions li.done .tick { background: var(--lime); border-color: var(--lime); }
+  .missions li.done .tick::after { content: "✓"; }
+  .progress { font: 700 14px var(--mono); color: var(--fog); margin: 0 0 4px; }
+  .note { font-size: 14px; color: var(--fog); margin: 14px 0 0; }
+  .note strong { color: var(--chalk); }
+  .win { display: none; margin-top: 16px; padding: 16px; border-radius: 14px; background: var(--lime); color: var(--asphalt); }
+  .win.show { display: block; animation: pop .5s ease; }
+  .win b { font: 800 20px/1.2 var(--mono); display: block; margin-bottom: 6px; }
+  @keyframes pop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .phone { display: none; background: #2A1A0E; border: 2px solid var(--redline); color: var(--chalk); border-radius: 14px; padding: 14px 16px; margin-bottom: 20px; font-size: 15px; }
+  .phone.show { display: block; }
+  .phone button { margin-top: 10px; background: var(--lime); color: var(--asphalt); border: 0; border-radius: 10px; padding: 10px 14px; font: 700 14px var(--mono); cursor: pointer; }
+  footer { margin-top: 36px; color: var(--fog); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  footer a { color: var(--chalk); text-decoration: none; border-bottom: 1px solid var(--graphite); }
+  footer a:hover { color: var(--lime); border-color: var(--lime); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="tag">DAY 01 · INSPECT</span>
+    <a class="handle" href="https://www.instagram.com/clutchandcommit/" target="_blank" rel="noopener">@clutchandcommit</a>
+  </header>
+
+  <section class="intro">
+    <h2>Ee page ni <span>meere edit cheyyandi_</span></h2>
+    <p>Right click → <strong>Inspect</strong>. Kinda unna biryani shop page lo 4 missions complete cheyandi. Edi hack kaadu: meeru marchedi mee browser copy matrame.</p>
+  </section>
+
+  <div class="phone" id="phone">
+    📱 Phone lo Inspect undadu. Ee link ni laptop lo open cheyandi, appudu fun start avutundi.
+    <br><button type="button" id="copy">Copy link</button>
+  </div>
+
+  <div class="grid">
+    <!-- ✏️ Ee kinda unna shop page ne meeru edit cheyyali -->
+    <article class="shop" aria-label="Practice page">
+      <div class="bar"><i></i><i></i><i></i><span>redline-biryani-point.in</span></div>
+      <main>
+        <h1 id="shop-name">Redline Biryani Point</h1>
+        <p class="tagline">Hyderabad lo best dum biryani. Since 2026.</p>
+        <h3>Menu</h3>
+        <ul>
+          <li><span>Chicken Dum Biryani</span><span class="price" id="price-chicken">₹250</span></li>
+          <li><span>Mutton Biryani</span><span class="price">₹350</span></li>
+          <li><span>Veg Biryani</span><span class="price">₹180</span></li>
+          <li><span>Double Ka Meetha</span><span class="price">₹90</span></li>
+        </ul>
+        <button class="order" id="order" type="button">Order now</button>
+      </main>
+    </article>
+
+    <aside class="panel">
+      <h3>Inspect ela open cheyyali</h3>
+      <ul class="how">
+        <li><span class="key">Right click</span> page meeda → <b>Inspect</b></li>
+        <li><span class="key">Windows</span> <span class="key">F12</span> or <span class="key">Ctrl + Shift + I</span></li>
+        <li><span class="key">Mac</span> <span class="key">Cmd + Option + I</span> (Chrome lo best)</li>
+      </ul>
+
+      <h3>Missions</h3>
+      <p class="progress" id="progress">0 / 4 done</p>
+      <ol class="missions">
+        <li data-m="name"><span class="tick"></span><span><b>Shop ki mee peru pettandi</b><small><code>&lt;h1&gt;</code> lo "Redline Biryani Point" meeda double click chesi, kotha peru type chesi Enter.</small></span></li>
+        <li data-m="price"><span class="tick"></span><span><b>Chicken biryani ₹1 cheyandi 😄</b><small>₹250 unna <code>&lt;span&gt;</code> ni edit cheyandi.</small></span></li>
+        <li data-m="button"><span class="tick"></span><span><b>Button meeda "Free biryani!" ani raayandi</b><small><code>&lt;button&gt;</code> lo "Order now" ni marchandi.</small></span></li>
+        <li data-m="color"><span class="tick"></span><span><b>Bonus: heading colour marchandi</b><small><code>&lt;h1&gt;</code> select chesi, Styles panel lo <code>color</code> value marchandi (e.g. <code>limegreen</code>).</small></span></li>
+      </ol>
+
+      <div class="win" id="win">
+        <b>Missions complete! 🔥</b>
+        Ippudu screenshot teesi story lo <strong>@clutchandcommit</strong> ni tag cheyandi. Best 3 ki shout-out!
+      </div>
+
+      <p class="note"><strong>Refresh kottandi:</strong> anni malli original ki vastayi. Enduku ante server lo unna file ki emi kaaledu, meeru marchindi mee browser lo unna copy matrame.</p>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Day 1 of zero nunchi coding, Tenglish lo · ride cheddam. code cheddam.</span>
+    <a href="https://www.instagram.com/clutchandcommit/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@clutchandcommit" target="_blank" rel="noopener">YouTube</a>
+  </footer>
+</div>
+
+<script>
+  // Watches the shop page and ticks each mission when the visitor changes it from DevTools.
+  // It only reads this page; nothing is saved or sent anywhere.
+  (function () {
+    const start = {
+      name: (document.querySelector('#shop-name') || {}).textContent,
+      price: (document.querySelector('#price-chicken') || {}).textContent,
+      button: (document.querySelector('#order') || {}).textContent,
+      color: getComputedStyle(document.querySelector('#shop-name')).color,
+    };
+    const norm = s => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const shop = () => document.querySelector('.shop');
+    const checks = {
+      name: () => { const h = shop() && shop().querySelector('h1'); return h && norm(h.textContent) && norm(h.textContent) !== norm(start.name); },
+      price: () => { const li = shop() && shop().querySelector('li'); return li && /₹?\s*1(?!\d)/.test(li.textContent.replace('Chicken Dum Biryani', '')) && !/250/.test(li.textContent); },
+      button: () => { const b = shop() && shop().querySelector('button'); return b && /free\s*biryani/i.test(b.textContent); },
+      color: () => { const h = shop() && shop().querySelector('h1'); return h && getComputedStyle(h).color !== start.color; },
+    };
+    const done = new Set();
+    function tick() {
+      for (const k in checks) {
+        let ok = false;
+        try { ok = !!checks[k](); } catch (e) {}
+        const li = document.querySelector('[data-m="' + k + '"]');
+        if (ok && !done.has(k)) { done.add(k); li && li.classList.add('done'); }
+      }
+      const p = document.getElementById('progress');
+      if (p) p.textContent = done.size + ' / 4 done';
+      if (done.size === 4) document.getElementById('win').classList.add('show');
+    }
+    setInterval(tick, 400);
+
+    // Phones can't open DevTools: say so, and offer to copy the link for the laptop.
+    const touch = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
+    if (touch) document.getElementById('phone').classList.add('show');
+    const copy = document.getElementById('copy');
+    copy && copy.addEventListener('click', () => {
+      const url = location.href;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(() => { copy.textContent = 'Copied ✓'; })
+        .catch(() => { prompt('Ee link copy cheyandi:', url); });
+    });
+  })();
+</script>
+</body>
+</html>
