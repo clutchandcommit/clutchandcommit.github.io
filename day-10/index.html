@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10 · if / else · Practice · Clutch &amp; Commit</title>
+<meta name="description" content="Day 10 practice page: traffic signal logic. Code marchi, result akkade chudandi. Phone lo kuda pani chestundi.">
+<meta property="og:title" content="Day 10 · if / else · Clutch & Commit practice">
+<meta property="og:description" content="Code marchi, result akkade chudandi. 3 missions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/play.css?v=c602306e">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../">← All practice pages</a><a href="https://www.instagram.com/clutchandcommit/">@clutchandcommit</a></header>
+
+  <section class="intro">
+    <span class="tag">DAY 10</span>
+    <h1>Marks isthe <span>result code e cheptundi</span> 🚦</h1>
+    <p>Traffic signal laaga: green aithe vellu, lekapothe aagu. <code>if</code> condition true aithe aa block run avutundi, lekapothe <code>else if</code>, chivariki <code>else</code>.</p>
+  </section>
+
+  <section class="panel">
+    <h2><span>Mee missions</span><span class="progress" id="progress"></span></h2>
+    <ul class="missions" id="missions"></ul>
+    <div class="win" id="win"><b>Day 10 done! 🎉</b>Screenshot teesi story lo @clutchandcommit ni tag cheyandi. <a href="../day-11/">Next: Day 11 →</a></div>
+  </section>
+
+  <div class="grid">
+    <div class="box editor">
+      <div class="tabs" id="tabs"></div>
+      <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea>
+      <div class="tools">
+        <button type="button" class="run" id="run">▶ Run</button>
+        <button type="button" id="copy">Copy</button>
+        <button type="button" id="download">⬇ Download</button>
+        <button type="button" id="reset">Reset</button>
+        <span class="hint">Ctrl / ⌘ + Enter = Run</span>
+      </div>
+    </div>
+    <div>
+      <div class="box browser" id="stage">
+        <div class="bar"><i></i><i></i><i></i><span>index.html · preview</span></div>
+        <iframe id="preview" title="Preview" sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <div class="wait">▶ Run nokki result chudandi</div>
+      </div>
+      <div class="box console"><div class="bar">Console</div><div id="console"></div></div>
+      <p class="tip"><b>Laptop lo VS Code tho cheyali ante:</b> ⬇ Download nokki file save cheyandi, folder lo open
+        chesi double-click. Mee changes ee browser lo save avutayi; Reset nokkithe original code vastundi.</p>
+    </div>
+  </div>
+
+  <nav class="pager"><a href="../day-09/">← Day 09</a><span></span><a href="../day-11/">Day 11 →</a></nav>
+
+  <footer>
+    <span>ride cheddam. code cheddam.</span>
+    <a href="https://www.instagram.com/clutchandcommit/">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCzMGSmt2GZwbRP70JcQNGjA">YouTube</a>
+  </footer>
+</div>
+<script>
+window.PLAY = {
+  slug: 'day-10', day: 10, mode: 'run',
+  files: {"index.html": "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  \u003ctitle>Day 10 · if / else\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1>Marks checker\u003c/h1>\n  \u003cp>marks value marchi, save chesi, refresh cheyandi. Answer console lo.\u003c/p>\n\n  \u003cscript>\n    let marks = 82;\n\n    if (marks >= 75) {\n      console.log(\"Distinction 🎉\");\n    } else if (marks >= 35) {\n      console.log(\"Pass 👍\");\n    } else {\n      console.log(\"Fail. Malli try cheddam 💪\");\n    }\n  \u003c/script>\n\u003c/body>\n\u003c/html>\n"},
+  assets: {},
+  missions: [
+    { t: "Pass result chudandi", s: "\u003ccode>let marks = 82;\u003c/code> → \u003ccode>50\u003c/code> chesi ▶ Run", check: S => S.logged(/Pass/) },
+    { t: "Fail result kuda", s: "\u003ccode>marks = 20\u003c/code> chesi Run", check: S => S.logged(/Fail/) },
+    { t: "Topper condition", s: "Pai lo \u003ccode>if (marks &gt;= 90)\u003c/code> → \u003ccode>\"Topper 🏆\"\u003c/code>, migatha vaatini \u003ccode>else if\u003c/code> cheyandi", check: S => (S.js.match(/else\s+if/g) || []).length >= 2 && S.logged(/Topper/i) }
+  ]
+};
+</script>
+<script src="../assets/play.js?v=c602306e"></script>
+</body>
+</html>

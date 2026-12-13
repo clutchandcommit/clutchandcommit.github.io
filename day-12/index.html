@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12 · Button click · Practice · Clutch &amp; Commit</title>
+<meta name="description" content="Day 12 practice page: querySelector, addEventListener. Code marchi, result akkade chudandi. Phone lo kuda pani chestundi.">
+<meta property="og:title" content="Day 12 · Button click · Clutch & Commit practice">
+<meta property="og:description" content="Code marchi, result akkade chudandi. 3 missions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/play.css?v=c602306e">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../">← All practice pages</a><a href="https://www.instagram.com/clutchandcommit/">@clutchandcommit</a></header>
+
+  <section class="intro">
+    <span class="tag">DAY 12</span>
+    <h1>Click chesthe <span>page change!</span> 🖱️</h1>
+    <p>JavaScript = page ki TV remote. <code>querySelector</code> tho element ni pattukuntam, <code>addEventListener("click")</code> tho button nokkinappudu em cheyalo cheptam, <code>textContent</code> tho text marustham.</p>
+  </section>
+
+  <section class="panel">
+    <h2><span>Mee missions</span><span class="progress" id="progress"></span></h2>
+    <ul class="missions" id="missions"></ul>
+    <div class="win" id="win"><b>Day 12 done! 🎉</b>Screenshot teesi story lo @clutchandcommit ni tag cheyandi. <a href="../day-13/">Next: Day 13 →</a></div>
+  </section>
+
+  <div class="grid">
+    <div class="box editor">
+      <div class="tabs" id="tabs"></div>
+      <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea>
+      <div class="tools">
+        <button type="button" class="run" id="run">▶ Run</button>
+        <button type="button" id="copy">Copy</button>
+        <button type="button" id="download">⬇ Download</button>
+        <button type="button" id="reset">Reset</button>
+        <span class="hint">Ctrl / ⌘ + Enter = Run</span>
+      </div>
+    </div>
+    <div>
+      <div class="box browser" id="stage">
+        <div class="bar"><i></i><i></i><i></i><span>index.html · preview</span></div>
+        <iframe id="preview" title="Preview" sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <div class="wait">▶ Run nokki result chudandi</div>
+      </div>
+      <div class="box console"><div class="bar">Console</div><div id="console"></div></div>
+      <p class="tip"><b>Laptop lo VS Code tho cheyali ante:</b> ⬇ Download nokki file save cheyandi, folder lo open
+        chesi double-click. Mee changes ee browser lo save avutayi; Reset nokkithe original code vastundi.</p>
+    </div>
+  </div>
+
+  <nav class="pager"><a href="../day-11/">← Day 11</a><span></span><a href="../day-13/">Day 13 →</a></nav>
+
+  <footer>
+    <span>ride cheddam. code cheddam.</span>
+    <a href="https://www.instagram.com/clutchandcommit/">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCzMGSmt2GZwbRP70JcQNGjA">YouTube</a>
+  </footer>
+</div>
+<script>
+window.PLAY = {
+  slug: 'day-12', day: 12, mode: 'run',
+  files: {"index.html": "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  \u003ctitle>Day 12 · Click changes the page\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1 id=\"title\">Namaste!\u003c/h1>\n  \u003cbutton id=\"btn\">Click me\u003c/button>\n\n  \u003cscript>\n    const title = document.querySelector(\"#title\");\n    const btn = document.querySelector(\"#btn\");\n\n    btn.addEventListener(\"click\", function () {\n      title.textContent = \"Clutch & Commit ki welcome! 🏍️\";\n    });\n  \u003c/script>\n\u003c/body>\n\u003c/html>\n"},
+  assets: {},
+  missions: [
+    { t: "▶ Run, tarvata button nokkandi", s: "Preview lo \u003cb>Click me\u003c/b> nokkandi: heading maaripotundi", check: S => { const t = S.text('#title'); return t !== null && t !== 'Namaste!'; } },
+    { t: "Mee own message", s: "\u003ccode>textContent = \"…\"\u003c/code> lo mee text pettandi, Run, click", check: S => { const t = S.text('#title'); return !!t && t !== 'Namaste!' && t !== 'Clutch & Commit ki welcome! 🏍️'; } },
+    { t: "Button text marchandi", s: "\u003ccode>&lt;button id=\"btn\"&gt;Click me&lt;/button&gt;\u003c/code> lo kotha text", check: S => { const t = S.text('#btn'); return !!t && t !== 'Click me'; } }
+  ]
+};
+</script>
+<script src="../assets/play.js?v=c602306e"></script>
+</body>
+</html>

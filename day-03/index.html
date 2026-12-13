@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 03 · Biryani menu card · Practice · Clutch &amp; Commit</title>
+<meta name="description" content="Day 3 practice page: h1, h2, p, ul, li. Code marchi, result akkade chudandi. Phone lo kuda pani chestundi.">
+<meta property="og:title" content="Day 03 · Biryani menu card · Clutch & Commit practice">
+<meta property="og:description" content="Code marchi, result akkade chudandi. 3 missions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/play.css?v=c602306e">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../">← All practice pages</a><a href="https://www.instagram.com/clutchandcommit/">@clutchandcommit</a></header>
+
+  <section class="intro">
+    <span class="tag">DAY 03</span>
+    <h1>5 tags tho <span>biryani menu card</span> 🍗</h1>
+    <p><code>h1</code> = shop board, <code>h2</code> = section peru, <code>p</code> = chinna line, <code>ul</code> + <code>li</code> = menu items list. Mee own menu card ready cheyandi.</p>
+  </section>
+
+  <section class="panel">
+    <h2><span>Mee missions</span><span class="progress" id="progress"></span></h2>
+    <ul class="missions" id="missions"></ul>
+    <div class="win" id="win"><b>Day 03 done! 🎉</b>Screenshot teesi story lo @clutchandcommit ni tag cheyandi. <a href="../day-04/">Next: Day 04 →</a></div>
+  </section>
+
+  <div class="grid">
+    <div class="box editor">
+      <div class="tabs" id="tabs"></div>
+      <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea>
+      <div class="tools">
+        <button type="button" class="run" id="run">▶ Run</button>
+        <button type="button" id="copy">Copy</button>
+        <button type="button" id="download">⬇ Download</button>
+        <button type="button" id="reset">Reset</button>
+        <span class="hint">Type cheyagaane preview update avutundi</span>
+      </div>
+    </div>
+    <div>
+      <div class="box browser" id="stage">
+        <div class="bar"><i></i><i></i><i></i><span>index.html · preview</span></div>
+        <iframe id="preview" title="Preview" sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <div class="wait">Loading…</div>
+      </div>
+      <p class="tip"><b>Laptop lo VS Code tho cheyali ante:</b> ⬇ Download nokki file save cheyandi, folder lo open
+        chesi double-click. Mee changes ee browser lo save avutayi; Reset nokkithe original code vastundi.</p>
+    </div>
+  </div>
+
+  <nav class="pager"><a href="../day-02/">← Day 02</a><span></span><a href="../day-04/">Day 04 →</a></nav>
+
+  <footer>
+    <span>ride cheddam. code cheddam.</span>
+    <a href="https://www.instagram.com/clutchandcommit/">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCzMGSmt2GZwbRP70JcQNGjA">YouTube</a>
+  </footer>
+</div>
+<script>
+window.PLAY = {
+  slug: 'day-03', day: 3, mode: 'live',
+  files: {"index.html": "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  \u003ctitle>Redline Biryani Point\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1>Redline Biryani Point\u003c/h1>\n  \u003cp>Hyderabad style dum biryani, made fresh every day.\u003c/p>\n\n  \u003ch2>Biryani\u003c/h2>\n  \u003cul>\n    \u003cli>Chicken Dum Biryani – ₹250\u003c/li>\n    \u003cli>Mutton Biryani – ₹350\u003c/li>\n    \u003cli>Veg Biryani – ₹180\u003c/li>\n  \u003c/ul>\n\n  \u003ch2>Starters\u003c/h2>\n  \u003cul>\n    \u003cli>Chicken 65 – ₹220\u003c/li>\n    \u003cli>Paneer 65 – ₹190\u003c/li>\n  \u003c/ul>\n\n  \u003ch2>Drinks &amp; Sweets\u003c/h2>\n  \u003cul>\n    \u003cli>Irani Chai – ₹20\u003c/li>\n    \u003cli>Double Ka Meetha – ₹90\u003c/li>\n  \u003c/ul>\n\u003c/body>\n\u003c/html>\n"},
+  assets: {},
+  missions: [
+    { t: "Shop peru marchandi", s: "\u003ccode>Redline Biryani Point\u003c/code> badulu mee favourite shop peru", check: S => { const t = S.text('h1'); return !!t && t !== 'Redline Biryani Point'; } },
+    { t: "Kotha item add cheyandi", s: "\u003ccode>&lt;li&gt;Egg Biryani – ₹200&lt;/li&gt;\u003c/code> laaga oka line", check: S => S.count('li') >= 8 },
+    { t: "Kotha section", s: "Oka \u003ccode>&lt;h2&gt;\u003c/code> + \u003ccode>&lt;ul&gt;\u003c/code>: udaharanaki \u003ci>Ice creams\u003c/i> 🍨", check: S => S.count('h2') >= 4 && S.count('ul') >= 4 }
+  ]
+};
+</script>
+<script src="../assets/play.js?v=c602306e"></script>
+</body>
+</html>

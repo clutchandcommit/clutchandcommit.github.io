@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 09 · Variables · Practice · Clutch &amp; Commit</title>
+<meta name="description" content="Day 9 practice page: let, const, biryani bill. Code marchi, result akkade chudandi. Phone lo kuda pani chestundi.">
+<meta property="og:title" content="Day 09 · Variables · Clutch & Commit practice">
+<meta property="og:description" content="Code marchi, result akkade chudandi. 3 missions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/play.css?v=c602306e">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../">← All practice pages</a><a href="https://www.instagram.com/clutchandcommit/">@clutchandcommit</a></header>
+
+  <section class="intro">
+    <span class="tag">DAY 09</span>
+    <h1>Okka number marchanu, <span>bill auto update</span> 🍱</h1>
+    <p>Variable = tiffin box ki label. <code>const</code> = fixed box (marchalemu), <code>let</code> = marchagalige box. Labels tho values techukuni bill calculate chestam.</p>
+  </section>
+
+  <section class="panel">
+    <h2><span>Mee missions</span><span class="progress" id="progress"></span></h2>
+    <ul class="missions" id="missions"></ul>
+    <div class="win" id="win"><b>Day 09 done! 🎉</b>Screenshot teesi story lo @clutchandcommit ni tag cheyandi. <a href="../day-10/">Next: Day 10 →</a></div>
+  </section>
+
+  <div class="grid">
+    <div class="box editor">
+      <div class="tabs" id="tabs"></div>
+      <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor"></textarea>
+      <div class="tools">
+        <button type="button" class="run" id="run">▶ Run</button>
+        <button type="button" id="copy">Copy</button>
+        <button type="button" id="download">⬇ Download</button>
+        <button type="button" id="reset">Reset</button>
+        <span class="hint">Ctrl / ⌘ + Enter = Run</span>
+      </div>
+    </div>
+    <div>
+      <div class="box browser" id="stage">
+        <div class="bar"><i></i><i></i><i></i><span>index.html · preview</span></div>
+        <iframe id="preview" title="Preview" sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <div class="wait">▶ Run nokki result chudandi</div>
+      </div>
+      <div class="box console"><div class="bar">Console</div><div id="console"></div></div>
+      <p class="tip"><b>Laptop lo VS Code tho cheyali ante:</b> ⬇ Download nokki file save cheyandi, folder lo open
+        chesi double-click. Mee changes ee browser lo save avutayi; Reset nokkithe original code vastundi.</p>
+    </div>
+  </div>
+
+  <nav class="pager"><a href="../day-08/">← Day 08</a><span></span><a href="../day-10/">Day 10 →</a></nav>
+
+  <footer>
+    <span>ride cheddam. code cheddam.</span>
+    <a href="https://www.instagram.com/clutchandcommit/">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCzMGSmt2GZwbRP70JcQNGjA">YouTube</a>
+  </footer>
+</div>
+<script>
+window.PLAY = {
+  slug: 'day-09', day: 9, mode: 'run',
+  files: {"index.html": "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  \u003ctitle>Day 9 · Variables\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1>Biryani bill\u003c/h1>\n  \u003cp>Answer console lo undi: right click → Inspect → Console.\u003c/p>\n\n  \u003cscript>\n    const price = 250;\n    let plates = 2;\n    const total = price * plates;\n\n    console.log(plates + \" plates biryani = ₹\" + total);\n  \u003c/script>\n\u003c/body>\n\u003c/html>\n"},
+  assets: {},
+  missions: [
+    { t: "5 plates order cheyandi", s: "\u003ccode>let plates = 2;\u003c/code> → \u003ccode>5\u003c/code> chesi ▶ Run. Bill auto update!", check: S => S.logged(/^5 plates/) },
+    { t: "Price marchandi", s: "\u003ccode>const price = 250;\u003c/code> → mee shop rate", check: S => { const m = S.js.match(/const\s+price\s*=\s*(\d+)/); return !!m && m[1] !== '250'; } },
+    { t: "Quiz: const ni marchandi", s: "Chivara \u003ccode>price = 300;\u003c/code> add chesi Run. Console lo em vastundi? 🤔", check: S => S.errors.some(e => /constant|const|read-?only/i.test(e)) }
+  ]
+};
+</script>
+<script src="../assets/play.js?v=c602306e"></script>
+</body>
+</html>

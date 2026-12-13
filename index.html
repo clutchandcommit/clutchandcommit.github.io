@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice Pages · Clutch &amp; Commit</title>
-<meta name="description" content="Practice pages for every Clutch & Commit reel. Zero nunchi coding.">
+<meta name="description" content="Practice pages for every Clutch & Commit reel. Code marchi, result akkade chudandi. Zero nunchi coding.">
+<meta property="og:title" content="Clutch & Commit practice pages">
+<meta property="og:description" content="Prati reel ki oka practice page. Code marchi, result akkade chudandi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
@@ -15,12 +17,16 @@
   .wrap { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
   h1 { font: 800 clamp(32px, 7vw, 52px)/1.05 'JetBrains Mono', monospace; letter-spacing: -0.03em; margin: 0 0 10px; }
   h1 span { color: var(--lime); }
-  p { color: var(--fog); font-size: 18px; margin: 0 0 28px; }
-  a.day { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 16px; background: var(--carbon); border: 2px solid var(--graphite); color: var(--chalk); text-decoration: none; margin-bottom: 12px; transition: border-color .2s; }
+  p.lead { color: var(--fog); font-size: 18px; margin: 0 0 28px; }
+  h2 { font: 700 14px 'JetBrains Mono', monospace; color: var(--lime); letter-spacing: .05em; text-transform: uppercase; margin: 28px 0 12px; }
+  a.day { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: var(--carbon); border: 2px solid var(--graphite); color: var(--chalk); text-decoration: none; margin-bottom: 10px; transition: border-color .2s; }
   a.day:hover { border-color: var(--lime); }
   .tag { background: var(--redline); color: var(--asphalt); font: 800 14px/1 'JetBrains Mono', monospace; padding: 8px 10px; border-radius: 8px; white-space: nowrap; }
+  .txt { flex: 1; min-width: 0; }
   a.day b { display: block; }
   a.day small { color: var(--fog); }
+  .dev { color: var(--fog); font-size: 13px; white-space: nowrap; }
+  @media (max-width: 480px) { .dev { display: none; } }
   footer { margin-top: 32px; color: var(--fog); font-size: 14px; }
   footer a { color: var(--chalk); }
 </style>
@@ -28,9 +34,24 @@
 <body>
 <div class="wrap">
   <h1>Clutch &amp; Commit <span>practice_</span></h1>
-  <p>Prati reel ki oka practice page. Laptop lo open chesi, meere try cheyandi.</p>
-  <a class="day" href="inspect/"><span class="tag">DAY 01</span><span><b>Ee page ni meere edit cheyyandi</b><small>Inspect tho 4 missions</small></span></a>
-  <footer>ride cheddam. code cheddam. · <a href="https://www.instagram.com/clutchandcommit/">@clutchandcommit</a></footer>
+  <p class="lead">Prati reel ki oka practice page. Code marchi, result akkade chudandi. Day 2 nunchi phone lo kuda pani chestundi 📱</p>
+  <h2>Week 1 · HTML + CSS</h2>
+  <a class="day" href="inspect/"><span class="tag">DAY 01</span><span class="txt"><b>Ee page ni meere edit cheyyandi</b><small>Inspect tho 4 missions</small></span><span class="dev">💻 laptop</span></a>
+  <a class="day" href="day-02/"><span class="tag">DAY 02</span><span class="txt"><b>Mana first website file</b><small>Namaste Hyderabad! · h1, title</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-03/"><span class="tag">DAY 03</span><span class="txt"><b>Biryani menu card</b><small>h1, h2, p, ul, li</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-04/"><span class="tag">DAY 04</span><span class="txt"><b>Photo + link</b><small>img, a href, alt</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-05/"><span class="tag">DAY 05</span><span class="txt"><b>CSS tho paint</b><small>selector, colour, link tag</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-06/"><span class="tag">DAY 06</span><span class="txt"><b>Box model</b><small>padding, border, margin</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-07/"><span class="tag">DAY 07</span><span class="txt"><b>Flexbox</b><small>display: flex, gap, navbar</small></span><span class="dev">📱 phone ok</span></a>
+  <h2>Week 2 · JavaScript</h2>
+  <a class="day" href="day-08/"><span class="tag">DAY 08</span><span class="txt"><b>First JavaScript</b><small>script, alert, console.log</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-09/"><span class="tag">DAY 09</span><span class="txt"><b>Variables</b><small>let, const, biryani bill</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-10/"><span class="tag">DAY 10</span><span class="txt"><b>if / else</b><small>traffic signal logic</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-11/"><span class="tag">DAY 11</span><span class="txt"><b>Functions</b><small>chai bandi machine</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-12/"><span class="tag">DAY 12</span><span class="txt"><b>Button click</b><small>querySelector, addEventListener</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-13/"><span class="tag">DAY 13</span><span class="txt"><b>Dark mode toggle</b><small>classList.toggle</small></span><span class="dev">📱 phone ok</span></a>
+  <a class="day" href="day-14/"><span class="tag">DAY 14</span><span class="txt"><b>Arrays + loop</b><small>cricket team list</small></span><span class="dev">📱 phone ok</span></a>
+  <footer>ride cheddam. code cheddam. · <a href="https://www.instagram.com/clutchandcommit/">@clutchandcommit</a> · <a href="https://www.youtube.com/channel/UCzMGSmt2GZwbRP70JcQNGjA">YouTube</a></footer>
 </div>
 </body>
 </html>
